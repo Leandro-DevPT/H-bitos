@@ -1,0 +1,605 @@
+/* Base palette */
+:root {
+  color-scheme: dark;
+  --bg: #07070d;
+  --bg-surface: #11121a;
+  --surface: #171a27;
+  --surface-soft: #1e2231;
+  --surface-strong: #1a1e2d;
+  --border: rgba(255, 255, 255, 0.12);
+  --text: #f7f8fb;
+  --muted: #98a3ba;
+  --muted-soft: rgba(152, 163, 186, 0.7);
+  --accent: #ff5f6d;
+  --accent-strong: #ff2f57;
+  --accent-soft: rgba(255, 95, 109, 0.18);
+  --success: #4cdd9e;
+  --success-soft: rgba(76, 221, 158, 0.16);
+  --warning: #ffb84c;
+  --shadow: 0 30px 90px rgba(0, 0, 0, 0.35);
+  --radius: 28px;
+  --font: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background: radial-gradient(circle at top, #10131f 0%, #07070d 52%, #050608 100%);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+button, input, textarea {
+  font: inherit;
+}
+
+button {
+  border: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.no-scroll {
+  overflow: hidden;
+}
+
+.page-shell {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .page-shell {
+    padding: 16px;
+  }
+}
+
+.app-header {
+  padding: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgba(255, 95, 109, 0.16), rgba(255, 255, 255, 0.03));
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 24px;
+}
+
+.app-brand {
+  display: grid;
+  gap: 18px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  font-size: 0.75rem;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  line-height: 1.05;
+}
+
+h1 {
+  font-size: clamp(2rem, 3.2vw, 3.5rem);
+}
+
+.subtitle,
+.panel-description,
+.habit-card p,
+.empty-state,
+.day-status,
+.chart-legend span,
+.help-list li {
+  color: var(--muted);
+}
+
+.subtitle {
+  max-width: 760px;
+  font-size: 1rem;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.app-shell {
+  display: grid;
+  gap: 24px;
+}
+
+.panel {
+  padding: 28px;
+  background: rgba(20, 24, 40, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.panel-title-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.panel-title-bar h3 {
+  font-size: 1.1rem;
+}
+
+.panel-description {
+  margin-top: 8px;
+  font-size: 0.98rem;
+}
+
+.hero-panel {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 28px;
+}
+
+.hero-copy {
+  display: grid;
+  gap: 18px;
+}
+
+.hero-text {
+  font-size: 1.05rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  outline: none;
+  transform: translateY(-1px);
+  border-color: rgba(255, 95, 109, 0.8);
+  background: rgba(255, 95, 109, 0.16);
+}
+
+.button.primary {
+  color: #111;
+  background: linear-gradient(135deg, #ff6a77, #ff354d);
+  box-shadow: 0 16px 32px rgba(255, 89, 114, 0.22);
+}
+
+.button.secondary {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.button.tertiary {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.icon-button {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  background: rgba(255, 95, 109, 0.18);
+}
+
+.hero-status {
+  display: grid;
+  gap: 22px;
+  align-items: center;
+}
+
+.progress-ring {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: radial-gradient(circle at top, rgba(255, 95, 109, 0.08), transparent 55%),
+              radial-gradient(circle at bottom, rgba(76, 221, 158, 0.08), transparent 50%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: grid;
+  place-items: center;
+}
+
+.progress-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.04), transparent 70%);
+}
+
+.progress-ring__circle {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  box-shadow: inset 0 0 0 6px rgba(255, 95, 109, 0.15);
+}
+
+.progress-ring__label {
+  position: absolute;
+  text-align: center;
+  font-size: 2.75rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.hero-metrics {
+  display: grid;
+  gap: 16px;
+}
+
+.status-chip {
+  display: grid;
+  gap: 6px;
+  padding: 18px 20px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.status-chip strong {
+  font-size: 1.65rem;
+}
+
+.habits-panel,
+.calendar-panel,
+.metrics-panel,
+.help-panel {
+  overflow: hidden;
+}
+
+.habit-list {
+  display: grid;
+  gap: 16px;
+}
+
+.habit-card {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+
+.habit-card:hover {
+  border-color: rgba(255, 95, 109, 0.5);
+  transform: translateY(-1px);
+}
+
+.habit-card.active {
+  border-color: rgba(76, 221, 158, 0.6);
+  background: rgba(76, 221, 158, 0.08);
+}
+
+.habit-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.habit-card h4 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.habit-card p {
+  margin: 8px 0 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.habit-card-meta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.empty-state {
+  padding: 24px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  text-align: center;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.calendar-heading {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  text-align: center;
+}
+
+.calendar-day {
+  position: relative;
+  min-height: 108px;
+  padding: 18px 14px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  cursor: pointer;
+  display: grid;
+  gap: 12px;
+  align-items: center;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.calendar-day:hover,
+.calendar-day:focus {
+  transform: translateY(-1px);
+  border-color: rgba(255, 95, 109, 0.5);
+  background: rgba(255, 95, 109, 0.12);
+}
+
+.calendar-day.completed {
+  background: rgba(76, 221, 158, 0.16);
+  border-color: rgba(76, 221, 158, 0.45);
+}
+
+.calendar-day.empty {
+  background: transparent;
+  border: none;
+  cursor: default;
+}
+
+.day-number {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.day-label {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.day-status {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.chart-panel {
+  display: grid;
+  gap: 18px;
+}
+
+.chart-bar {
+  width: 100%;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.chart-bar__fill {
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff6b6b, #4cdd9e);
+  transition: width 0.35s ease;
+}
+
+.chart-legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.help-list {
+  display: grid;
+  gap: 12px;
+  padding-left: 20px;
+  margin: 0;
+}
+
+.help-list li {
+  margin: 0;
+}
+
+.habit-form {
+  display: grid;
+  gap: 18px;
+}
+
+label {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+input[type='text'],
+input[type='number'],
+textarea {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 16px 18px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 20;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  z-index: 30;
+}
+
+.modal-card {
+  width: min(640px, 100%);
+  background: rgba(10, 12, 20, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  padding: 28px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 880px) {
+  .hero-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .calendar-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .calendar-grid {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  .panel-title-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-status,
+  .status-chip,
+  .chart-legend {
+    width: 100%;
+  }
+}
+
+.light-mode {
+  color-scheme: light;
+  --bg: #f5f7fb;
+  --bg-surface: #ffffff;
+  --surface: #f5f7fb;
+  --surface-soft: #eef2f8;
+  --surface-strong: #e6ebf6;
+  --border: rgba(15, 23, 42, 0.12);
+  --text: #111827;
+  --muted: #4b5563;
+  --accent: #d94667;
+  --accent-strong: #be123c;
+  --accent-soft: rgba(217, 70, 103, 0.15);
+  --success: #10b981;
+  --success-soft: rgba(16, 185, 129, 0.14);
+  --shadow: 0 30px 80px rgba(15, 23, 42, 0.12);
+}
+
+.light-mode body {
+  background: radial-gradient(circle at top, #eff6ff 0%, #f8fafc 55%, #f3f4f6 100%);
+}
+
+.light-mode .app-header,
+.light-mode .panel,
+.light-mode .modal-card,
+.light-mode .habit-card,
+.light-mode .calendar-day,
+.light-mode .status-chip {
+  background: #ffffff;
+}
+
+.light-mode .progress-ring,
+.light-mode .calendar-day,
+.light-mode .habit-card,
+.light-mode .status-chip {
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+.light-mode .button {
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+.light-mode .button.secondary,
+.light-mode .button.tertiary {
+  background: rgba(15, 23, 42, 0.04);
+}
+
+.light-mode .calendar-day:hover,
+.light-mode .calendar-day:focus {
+  background: rgba(255, 95, 109, 0.1);
+}

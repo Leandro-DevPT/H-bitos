@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rastreador de Hábitos Premium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="app-header">
+      <div class="app-brand">
+        <span class="eyebrow">Rastreador Profissional</span>
+        <h1>Controle seus hábitos com foco, ritmo e visão completa</h1>
+      </div>
+      <p class="subtitle">Marque o progresso diário, organize metas mensais e acompanhe sua sequência em um painel interativo e bonito.</p>
+      <div class="header-actions">
+        <button id="toggle-theme" class="button tertiary" aria-pressed="false">Modo claro</button>
+        <button id="clear-all" class="button secondary">Apagar histórico</button>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="panel hero-panel">
+        <div class="hero-copy">
+          <p class="eyebrow">Seu hábito ativo</p>
+          <h2 id="current-habit-title">Sem hábito selecionado</h2>
+          <p class="hero-text" id="current-habit-note">Adicione um hábito para começar a acompanhar seu progresso mensal.</p>
+          <div class="hero-actions">
+            <button id="open-habit-form" class="button primary">Adicionar hábito</button>
+            <button id="jump-today" class="button secondary">Ir para hoje</button>
+          </div>
+        </div>
+        <div class="hero-status">
+          <div class="progress-ring" aria-hidden="true">
+            <div class="progress-ring__circle"></div>
+            <span class="progress-ring__label" id="progress-ring-label">0%</span>
+          </div>
+          <div class="hero-metrics">
+            <div class="status-chip">
+              <strong id="monthly-completed">0</strong>
+              <span>dias feitos</span>
+            </div>
+            <div class="status-chip">
+              <strong id="monthly-streak">0</strong>
+              <span>sequência atual</span>
+            </div>
+            <div class="status-chip">
+              <strong id="habit-count">0</strong>
+              <span>hábitos salvos</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel habits-panel">
+        <div class="panel-title-bar">
+          <div>
+            <h3>Meus hábitos</h3>
+            <p class="panel-description">Crie, selecione e gerencie seus hábitos ativos.</p>
+          </div>
+          <button id="add-habit" class="button primary">Novo hábito</button>
+        </div>
+        <div class="habit-list" id="habit-list"></div>
+      </section>
+
+      <section class="panel calendar-panel">
+        <div class="panel-title-bar">
+          <div>
+            <h3>Calendário do mês</h3>
+            <p class="panel-description">Clique no dia para marcar ou desfazer a conclusão.</p>
+          </div>
+          <div class="month-picker">
+            <button id="prev-month" class="button secondary" aria-label="Mês anterior">‹</button>
+            <div class="month-label" id="month-title"></div>
+            <button id="next-month" class="button secondary" aria-label="Próximo mês">›</button>
+          </div>
+        </div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+      </section>
+
+      <section class="panel metrics-panel">
+        <div class="panel-title-bar">
+          <div>
+            <h3>Resumo mensal</h3>
+            <p class="panel-description">Veja sua performance, metas e tendência do mês.</p>
+          </div>
+        </div>
+        <div class="summary-grid">
+          <article class="summary-card">
+            <span>Total de dias</span>
+            <strong id="summary-total">0</strong>
+          </article>
+          <article class="summary-card">
+            <span>Dias marcados</span>
+            <strong id="summary-done">0</strong>
+          </article>
+          <article class="summary-card">
+            <span>Percentual concluído</span>
+            <strong id="summary-percent">0%</strong>
+          </article>
+          <article class="summary-card">
+            <span>Maior sequência</span>
+            <strong id="summary-best-streak">0</strong>
+          </article>
+        </div>
+        <div class="chart-panel">
+          <div class="chart-bar" aria-hidden="true">
+            <div class="chart-bar__fill" id="progress-fill" style="width:0"></div>
+          </div>
+          <div class="chart-legend">
+            <span>Meta mensal: <strong id="goal-target">0</strong> dias</span>
+            <span>Restam <strong id="days-remaining">0</strong> dias</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel help-panel">
+        <div class="panel-title-bar">
+          <h3>Como usar</h3>
+        </div>
+        <ol class="help-list">
+          <li>Crie um hábito e selecione-o para começar.</li>
+          <li>Marque cada dia concluído no calendário.</li>
+          <li>Acompanhe a sequência, o percentual e o progresso automático.</li>
+          <li>Use o botão de apagar para reiniciar todas as marcações.</li>
+        </ol>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modal-backdrop"></div>
+  <div class="modal hidden" id="habit-modal" role="dialog" aria-modal="true" aria-labelledby="habit-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Novo hábito</p>
+          <h2 id="habit-modal-title">Adicionar hábito</h2>
+        </div>
+        <button id="close-modal" class="icon-button" aria-label="Fechar modal">×</button>
+      </div>
+      <form id="habit-form" class="habit-form">
+        <label for="habit-name">Nome do hábito</label>
+        <input id="habit-name" name="habitName" type="text" placeholder="Ex: ler, malhar, meditar" required />
+
+        <label for="habit-goal">Meta mensal</label>
+        <input id="habit-goal" name="habitGoal" type="number" min="1" max="31" value="20" required />
+
+        <label for="habit-notes">Descrição opcional</label>
+        <textarea id="habit-notes" name="habitNotes" rows="4" placeholder="Por que este hábito é importante para você?"></textarea>
+
+        <div class="modal-actions">
+          <button type="submit" class="button primary">Salvar hábito</button>
+          <button type="button" id="cancel-habit" class="button secondary">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
